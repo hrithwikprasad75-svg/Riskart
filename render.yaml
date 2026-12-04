@@ -10,7 +10,7 @@ services:
     runtime: docker
     plan: free
     healthCheckPath: /health
-    dockerCommand: sh -c "uvicorn main:app --host 0.0.0.0 --port ${PORT:-8000}"
+    dockerCommand: python start.py api
     envVars:
       - key: SECRET_KEY
         generateValue: true
@@ -25,7 +25,7 @@ services:
     name: sweets-dashboard
     runtime: docker
     plan: free
-    dockerCommand: sh -c "streamlit run dashboard.py --server.port ${PORT:-8501} --server.address 0.0.0.0 --server.headless true"
+    dockerCommand: python start.py dashboard
     envVars:
       - key: SECRET_KEY
         generateValue: true

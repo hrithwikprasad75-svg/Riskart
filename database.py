@@ -237,6 +237,13 @@ def init_db() -> None:
     """Create tables if missing and migrate an old-style database if found."""
     if is_sqlite:
         _migrate_legacy_schema()
+        Base.metadata.create_all(bind=engine)
+        return
+    if DATABASE_URL.startswith("postgresql"):
+        with engine.begin() as conn:
+            conn.execute(text("SELECT pg_advisory_xact_lock(847291)"))
+            Base.metadata.create_all(bind=conn)
+        return
     Base.metadata.create_all(bind=engine)
 
 
