@@ -6,7 +6,7 @@ databases:
 
 services:
   - type: web
-    name: sweets-api
+    name: riskart-api
     runtime: docker
     plan: free
     healthCheckPath: /health
@@ -22,7 +22,7 @@ services:
         value: "120"
 
   - type: web
-    name: sweets-dashboard
+    name: riskart-dashboard
     runtime: docker
     plan: free
     dockerCommand: python start.py dashboard
